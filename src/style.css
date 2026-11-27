@@ -85,7 +85,7 @@ a{color:inherit}
 .hero.is-static .hero__step:last-child{display:block}
 @media (max-width:767px){
   .hero.is-static .hero__pin{height:auto;display:flex;flex-direction:column}
-  .hero.is-static .hero__static{position:relative;height:56vh;object-position:66% 50%}
+  .hero.is-static .hero__static{position:relative;height:56vh;object-position:71% 50%}
   .hero.is-static .hero__pin::after{display:none}
   .hero.is-static .hero__copy{position:relative;left:auto;top:auto;transform:none;width:auto;padding:28px var(--pad) 40px;background:linear-gradient(#f6e6d4,var(--paper))}
   .hero.is-static .hero__step h1,.hero.is-static .hero__step h2{font-size:2.5rem}
