@@ -51,11 +51,11 @@ a{color:inherit}
 @media (max-width:860px){.nav__links{display:none}.nav .btn{margin-left:auto}}
 
 /* ---------- HERO ---------- */
-.hero{position:relative;background:#dfe6ec}
+.hero{position:relative;background:#0a1424}
 .hero__pin{position:relative;height:calc(100vh - 0px);height:100svh;overflow:hidden}
 .hero__canvas,.hero__static{position:absolute;inset:0;width:100%;height:100%}
 .hero__static{object-fit:cover;object-position:62% 50%;display:none}
-.hero__pin::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(90deg,rgba(246,240,233,.55) 0%,rgba(246,240,233,.25) 38%,rgba(246,240,233,0) 55%)}
+.hero__pin::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;opacity:var(--scrim,0);background:linear-gradient(90deg,rgba(246,240,233,.55) 0%,rgba(246,240,233,.25) 38%,rgba(246,240,233,0) 55%)}
 .hero__grain{position:absolute;inset:0;pointer-events:none;opacity:.08;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 .hero__copy{position:absolute;left:var(--pad);top:50%;transform:translateY(-50%);width:min(540px,40vw);z-index:3}
 .hero__step{position:absolute;top:0;left:0;right:0;transform:translateY(-50%);opacity:0;visibility:hidden}
@@ -66,13 +66,13 @@ a{color:inherit}
 .hero__step .ctas{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 .hero__step .from{font-size:.92rem;color:var(--navy);font-weight:600}
 .hero__step .from b{font-size:1.25rem;color:var(--ink)}
-.hero__meter{position:absolute;right:var(--pad);bottom:36px;display:flex;align-items:center;gap:12px;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--navy);z-index:3}
+.hero__meter{position:absolute;left:var(--pad);bottom:36px;transition:color .4s;display:flex;align-items:center;gap:12px;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--navy);z-index:3}
 .hero__track{width:160px;height:4px;border-radius:4px;background:rgba(44,70,86,.18);overflow:hidden}
 .hero__track i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7fa6c4,var(--orange))}
 .hero__scrollhint{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;font-size:.7rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--navy);z-index:3}
 .hero__scrollhint i{width:2px;height:38px;background:linear-gradient(var(--navy),transparent);animation:drip 1.8s infinite}
 @keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
-.loader{position:absolute;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#dfe6ec;color:var(--navy);font-weight:600;transition:opacity .6s,visibility .6s}
+.loader{position:absolute;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#0a1424;color:#dfe8f1;font-weight:600;transition:opacity .6s,visibility .6s}
 .loader.is-done{opacity:0;visibility:hidden}
 .loader__ring svg{width:52px;height:52px;animation:spin 1.2s linear infinite}
 .loader__ring circle{fill:none;stroke:var(--orange);stroke-width:3;stroke-dasharray:70 120;stroke-linecap:round}
@@ -256,3 +256,38 @@ legend em{font-style:normal;font-weight:500;color:var(--muted);margin-left:auto;
   .js .reveal{opacity:1;transform:none}
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
+
+/* ---------- hero: nachtscène ---------- */
+.hero__step.is-dark h1,.hero__step.is-dark h2{color:#fff}
+.hero__step.is-dark h1 em,.hero__step.is-dark h2 em{color:var(--orange-2)}
+.hero__step.is-dark p{color:#d3deea}
+.hero.is-night .hero__meter,.hero.is-night .hero__scrollhint{color:#e6eef6}
+.hero.is-night .hero__scrollhint i{background:linear-gradient(#e6eef6,transparent)}
+.hero.is-night .hero__track{background:rgba(255,255,255,.2)}
+.hero__scrollhint{transition:opacity .4s}
+
+/* ---------- USP-band (marquee) ---------- */
+.usps{overflow:hidden}
+.usps__track{display:flex;width:max-content;animation:marquee 38s linear infinite}
+.usps:hover .usps__track{animation-play-state:paused}
+.usps .usps__list{flex-wrap:nowrap;justify-content:flex-start;gap:56px;max-width:none;margin:0;padding:18px 28px;white-space:nowrap}
+@keyframes marquee{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.usps__track{animation:none;width:auto}.usps .usps__list{flex-wrap:wrap;white-space:normal}.usps__list[aria-hidden]{display:none}}
+
+/* ---------- draai-sectie ---------- */
+.spin{background:var(--paper);min-height:100vh;display:flex;align-items:center;padding:110px 0 60px}
+.spin__grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:50px;align-items:center;width:100%}
+.spin__copy .intro__text{margin:0}
+.spin__stage{position:relative;aspect-ratio:1;max-height:78vh;width:100%;margin-left:auto}
+.spin__stage canvas,.spin__static{position:absolute;inset:0;width:100%;height:100%}
+.spin__static{object-fit:contain;opacity:0;transition:opacity .4s}
+.spin.is-static .spin__static{opacity:1}
+.spin.is-static canvas{display:none}
+.spin:not(.is-ready):not(.is-static) .spin__static{opacity:1}
+.spin__chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}
+.spin__chip{display:inline-flex;align-items:center;gap:8px;padding:8px 14px 8px 8px;border-radius:999px;background:#fff;border:1.5px solid #e6e9ec;font-weight:700;font-size:.85rem;color:var(--muted);transition:all .35s var(--ease)}
+.spin__chip i{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.spin__chip.is-on{border-color:var(--orange);color:var(--ink);transform:translateY(-2px);box-shadow:0 10px 24px -14px rgba(232,135,30,.8)}
+.intro{padding:40px 0 100px}
+.intro .stats{margin-top:0}
+@media (max-width:860px){.spin{min-height:0;padding:80px 0 30px}.spin__grid{grid-template-columns:1fr;gap:20px}.spin__stage{max-height:none}}

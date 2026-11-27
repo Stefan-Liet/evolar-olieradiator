@@ -3,20 +3,20 @@
    ===================================================================== */
 
 /* ---- Instellingen scroll-animatie (pas hier aan) --------------------- */
-const FRAME_COUNT = (window.EVOLAR && window.EVOLAR.frames) || 120;
+const FRAME_COUNT = (window.EVOLAR && window.EVOLAR.frames) || 150;
 const FRAME_PATH = i => `frames/${String(i).padStart(3, '0')}.webp`;
-const SCROLL_LENGTH = 3.2;        // hoeveel schermhoogtes de animatie duurt
+const SCROLL_LENGTH = 3.8;        // hoeveel schermhoogtes de animatie duurt
 const SUBJECT_X = 0.66;           // horizontale focus van het product in het frame (0–1)
 const MOBILE_BREAKPOINT = 768;
 
 /* ---- Teksten over de animatie (pas hier aan) ------------------------- */
 /* from/to = scrollvoortgang 0–1 waarbinnen de tekst zichtbaar is */
 const HERO_COPY = [
-  { from: 0.00, to: 0.26, tag: 'h1', title: 'Koud buiten.', sub: 'Eén draai.',
-    body: 'De Evolar olieradiator. Zachte stralingswarmte, precies waar jij zit.' },
-  { from: 0.29, to: 0.64, title: 'Olie die warmte', sub: 'vasthoudt.',
+  { from: 0.00, to: 0.24, tag: 'h1', dark: true, title: 'Buiten sneeuwt het.', sub: 'Binnen niet.',
+    body: 'Scroll mee naar binnen, naar de zachte stralingswarmte van de Evolar olieradiator.' },
+  { from: 0.47, to: 0.70, title: 'Olie die warmte', sub: 'vasthoudt.',
     body: 'Elke rib warmt op en geeft zijn warmte rustig af aan de kamer. Drie standen, één thermostaat.' },
-  { from: 0.67, to: 1.01, title: 'Van kou', sub: 'naar knus.', warm: true, cta: true,
+  { from: 0.75, to: 1.01, title: 'Van kou', sub: 'naar knus.', warm: true, cta: true,
     body: 'Kies 7, 9 of 11 ribben, vier kleuren, handmatig of slim met WiFi.' },
 ];
 
@@ -48,7 +48,7 @@ const FROM_ALL = minPrice(() => true);
   // tekstblokken opbouwen
   const steps = HERO_COPY.map((c, i) => {
     const el = document.createElement('div');
-    el.className = 'hero__step' + (c.warm ? ' is-warm' : '');
+    el.className = 'hero__step' + (c.warm ? ' is-warm' : '') + (c.dark ? ' is-dark' : '');
     const tag = c.tag || 'h2';
     el.innerHTML = `<${tag}>${c.title}<em>${c.sub}</em></${tag}><p>${c.body}</p>` +
       (c.cta ? `<div class="ctas"><a class="btn btn--orange" href="#kies" data-track="hero_cta">Kies jouw radiator <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>` +
@@ -121,6 +121,8 @@ const FROM_ALL = minPrice(() => true);
       });
       fill.style.width = (p * 100) + '%';
       hint.style.opacity = p < .03 ? 1 : 0;
+      section.classList.toggle('is-night', p < 0.42);
+      section.style.setProperty('--scrim', gsap.utils.clamp(0, 1, (p - 0.4) / 0.1));
     };
     showStep(0);
 
@@ -226,12 +228,70 @@ document.addEventListener('click', e => {
 });
 document.querySelectorAll('[data-out]').forEach(a => { a.href = withUtm(a.href, 'link'); });
 
+
+/* =====================================================================
+   2b. DRAAI-ANIMATIE: radiator draait en wisselt van kleur (zelfde techniek)
+   ===================================================================== */
+const SPIN_COUNT = (DATA.spin && DATA.spin.frames) || 96;
+const SPIN_PATH = i => `spin/${String(i).padStart(3, '0')}.webp`;
+const SPIN_LENGTH = 2.4;          // schermhoogtes
+function initSpin() {
+  const section = document.getElementById('waarom');
+  const canvas = document.getElementById('spinCanvas');
+  const chips = [...document.querySelectorAll('.spin__chip')];
+  const order = (DATA.spin && DATA.spin.order) || ['mokka', 'taupe', 'grijs', 'groen'];
+  const setColor = idx => chips.forEach(c => c.classList.toggle('is-on', c.dataset.color === order[idx]));
+  chips.forEach(c => { const col = DATA.colors.find(k => k.key === c.dataset.color); if (col) c.querySelector('i').style.background = col.hex; });
+  setColor(0);
+  if (reduceMotion || innerWidth < MOBILE_BREAKPOINT || !window.gsap) { section.classList.add('is-static'); return; }
+  const ctx = canvas.getContext('2d');
+  const frames = [];
+  let current = -1;
+  const state = { frame: 0 };
+  const render = i => {
+    i = Math.round(i); const img = frames[i];
+    if (!img || !img.complete || !img.naturalWidth || i === current) return;
+    current = i;
+    const cw = canvas.width, ch = canvas.height;
+    const s = Math.min(cw / img.naturalWidth, ch / img.naturalHeight);   // contain
+    const w = img.naturalWidth * s, h = img.naturalHeight * s;
+    ctx.clearRect(0, 0, cw, ch);
+    ctx.drawImage(img, (cw - w) / 2, (ch - h) / 2, w, h);
+  };
+  const size = () => {
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    canvas.width = canvas.clientWidth * dpr; canvas.height = canvas.clientHeight * dpr;
+    current = -1; render(state.frame);
+  };
+  let loaded = 0;
+  const ready = new Promise(res => {
+    for (let i = 0; i < SPIN_COUNT; i++) {
+      const img = new Image(); img.decoding = 'async';
+      img.onload = img.onerror = () => { if (++loaded === SPIN_COUNT) res(); };
+      img.src = SPIN_PATH(i + 1); frames[i] = img;
+    }
+  });
+  ready.then(() => { section.classList.add('is-ready'); size(); });
+  addEventListener('resize', size);
+  size();
+  gsap.to(state, {
+    frame: SPIN_COUNT - 1, ease: 'none', snap: 'frame',
+    onUpdate: () => render(state.frame),
+    scrollTrigger: {
+      trigger: section, start: 'top top', end: () => '+=' + innerHeight * SPIN_LENGTH,
+      pin: true, scrub: true, anticipatePin: 1, invalidateOnRefresh: true,
+      onUpdate: self => setColor(Math.round(self.progress * (order.length - 1))),
+    },
+  });
+}
+
 /* =====================================================================
    3. Overige scroll-animaties
    ===================================================================== */
 let restDone = false;
 function initRest() {
   if (restDone) return; restDone = true;
+  initSpin();
   if (!window.gsap || reduceMotion) {
     document.querySelectorAll('.reveal').forEach(el => { el.style.opacity = 1; el.style.transform = 'none'; });
     document.querySelectorAll('[data-count]').forEach(el => el.textContent = el.dataset.count);
@@ -264,14 +324,15 @@ function initRest() {
 
   // koopbalk: zichtbaar na de hero, verborgen bij de configurator en het slot
   const bar = document.getElementById('buybar');
-  const vis = { pastHero: false, inConfig: false, inFinal: false };
+  const vis = { pastHero: false, inConfig: false, inFinal: false, inSpin: false };
   const upd = () => {
-    const on = vis.pastHero && !vis.inConfig && !vis.inFinal;
+    const on = vis.pastHero && !vis.inConfig && !vis.inFinal && !vis.inSpin;
     bar.classList.toggle('is-on', on); bar.setAttribute('aria-hidden', !on);
     document.getElementById('bbCta').tabIndex = on ? 0 : -1;
   };
-  ScrollTrigger.create({ trigger: '.intro', start: 'top 50%', onEnter: () => { vis.pastHero = true; upd(); }, onLeaveBack: () => { vis.pastHero = false; upd(); } });
+  ScrollTrigger.create({ trigger: '.usps', start: 'top 30%', onEnter: () => { vis.pastHero = true; upd(); }, onLeaveBack: () => { vis.pastHero = false; upd(); } });
   ScrollTrigger.create({ trigger: '.config__panel', start: 'top bottom', end: 'bottom top', onToggle: s => { vis.inConfig = s.isActive; upd(); } });
+  ScrollTrigger.create({ trigger: '#waarom', start: 'top bottom', end: 'bottom 20%', onToggle: s => { vis.inSpin = s.isActive; upd(); } });
   ScrollTrigger.create({ trigger: '.final', start: 'top 80%', end: 'bottom top', onToggle: s => { vis.inFinal = s.isActive; upd(); } });
   ScrollTrigger.refresh();
 }

@@ -41,3 +41,11 @@ export const animSources = {
   wheel: `${BASE}/media/catalog/product/e/v/evo-or11tau__7.png`,
   side: `${BASE}/media/catalog/product/e/v/evo-or11tau__2.png`,
 };
+
+// Draai-animatie: per kleur een andere hoek (zelfde fotoshoot, 11 ribben handmatig)
+export const spinSources = [
+  { color: 'mokka', url: `${BASE}/media/catalog/product/e/v/evo-or11tau__4.png` },   // 3/4
+  { color: 'taupe', url: `${BASE}/media/catalog/product/e/v/evo-or11mok__4_1.png` }, // zijkant
+  { color: 'grijs', url: `${BASE}/media/catalog/product/e/v/evo-or11gry__2.png` },   // kopse kant
+  { color: 'groen', url: `${BASE}/media/catalog/product/e/v/evo-or11grn__1.png` },   // 3/4
+];
