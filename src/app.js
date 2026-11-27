@@ -6,7 +6,7 @@
 const FRAME_COUNT = (window.EVOLAR && window.EVOLAR.frames) || 120;
 const FRAME_PATH = i => `frames/${String(i).padStart(3, '0')}.webp`;
 const SCROLL_LENGTH = 3.2;        // hoeveel schermhoogtes de animatie duurt
-const SUBJECT_X = 0.62;           // horizontale focus van het product in het frame (0–1)
+const SUBJECT_X = 0.66;           // horizontale focus van het product in het frame (0–1)
 const MOBILE_BREAKPOINT = 768;
 
 /* ---- Teksten over de animatie (pas hier aan) ------------------------- */
@@ -81,7 +81,7 @@ const FROM_ALL = minPrice(() => true);
     // houd het product in beeld: focus op SUBJECT_X, maar nooit buiten de rand
     // breed scherm: frame centreren (product staat rechts, tekst links);
     // smaller scherm: product richting midden schuiven
-    const k = Math.min(1, Math.max(0, (cw / ch - 1.0) / 0.6));       // 0 = smal, 1 = breed
+    const k = Math.min(1, Math.max(0, (cw / ch - 0.8) / 0.45));      // 0 = staand, 1 = liggend
     const target = cw * (0.5 + (SUBJECT_X - 0.5) * k);
     let x = target - w * SUBJECT_X;
     x = Math.min(0, Math.max(cw - w, x));

@@ -55,8 +55,9 @@ a{color:inherit}
 .hero__pin{position:relative;height:calc(100vh - 0px);height:100svh;overflow:hidden}
 .hero__canvas,.hero__static{position:absolute;inset:0;width:100%;height:100%}
 .hero__static{object-fit:cover;object-position:62% 50%;display:none}
+.hero__pin::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(90deg,rgba(246,240,233,.55) 0%,rgba(246,240,233,.25) 38%,rgba(246,240,233,0) 55%)}
 .hero__grain{position:absolute;inset:0;pointer-events:none;opacity:.08;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-.hero__copy{position:absolute;left:var(--pad);top:50%;transform:translateY(-50%);width:min(560px,44vw);z-index:3}
+.hero__copy{position:absolute;left:var(--pad);top:50%;transform:translateY(-50%);width:min(540px,40vw);z-index:3}
 .hero__step{position:absolute;top:0;left:0;right:0;transform:translateY(-50%);opacity:0;visibility:hidden}
 .hero__step h1,.hero__step h2{font-weight:800;font-size:clamp(2.6rem,6.2vw,5.6rem);line-height:.98;letter-spacing:-.04em;margin:0 0 20px;color:var(--ink)}
 .hero__step h1 em,.hero__step h2 em{font-style:italic;font-weight:300;color:var(--navy);display:block}
@@ -84,7 +85,8 @@ a{color:inherit}
 .hero.is-static .hero__step:last-child{display:block}
 @media (max-width:767px){
   .hero.is-static .hero__pin{height:auto;display:flex;flex-direction:column}
-  .hero.is-static .hero__static{position:relative;height:56vh;object-position:64% 50%}
+  .hero.is-static .hero__static{position:relative;height:56vh;object-position:66% 50%}
+  .hero.is-static .hero__pin::after{display:none}
   .hero.is-static .hero__copy{position:relative;left:auto;top:auto;transform:none;width:auto;padding:28px var(--pad) 40px;background:linear-gradient(#f6e6d4,var(--paper))}
   .hero.is-static .hero__step h1,.hero.is-static .hero__step h2{font-size:2.5rem}
 }
@@ -154,6 +156,7 @@ legend em{font-style:normal;font-weight:500;color:var(--muted);margin-left:auto;
 .assure li{padding-left:24px;position:relative}
 .assure li::before{content:"";position:absolute;left:0;top:5px;width:14px;height:14px;border-radius:50%;background:#70be01 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12l4 4 8-8' fill='none' stroke='white' stroke-width='3.5'/%3E%3C/svg%3E") center/10px no-repeat}
 .fine{font-size:.72rem;color:#8a939b;margin:14px 0 0}
+@media (max-width:1200px){.config__grid{grid-template-columns:1fr 1fr;gap:24px}.seg small{font-size:.7rem}}
 @media (max-width:960px){.config__grid{grid-template-columns:1fr}.config__stage{position:relative;top:0;aspect-ratio:4/3.4}.config__panel{padding:22px}}
 @media (max-width:480px){.seg{grid-template-columns:1fr}.seg--two{grid-template-columns:1fr 1fr}}
 

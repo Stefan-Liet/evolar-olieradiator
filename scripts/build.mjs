@@ -95,7 +95,7 @@ async function renderFrames(src) {
   const c = createCanvas(W, H), x = c.getContext('2d');
 
   // product: hoogte 86% van frame, rechts van het midden (ruimte voor kop links)
-  const B = hero.box, ph = H * 0.84, s = ph / B.h, pw = B.w * s;
+  const B = hero.box, ph = H * 0.80, s = ph / B.h, pw = B.w * s;
   const COOL = [226, 233, 239], WARM = [246, 230, 212], DEEP = [44, 70, 86];
   const glowLayer = createCanvas(W, H), g = glowLayer.getContext('2d');
   let bytes = 0;
@@ -104,7 +104,7 @@ async function renderFrames(src) {
     const t = f / (FRAMES - 1);
     const warm = ease(seg(t, 0.38, 0.92));       // 0 = koud, 1 = knus
     const knobOut = ease(seg(t, 0.18, 0.40));    // overgang macro -> product
-    const cx = lerp(W * 0.5, W * 0.62, ease(seg(t, 0.3, 0.6)));
+    const cx = lerp(W * 0.56, W * 0.66, ease(seg(t, 0.3, 0.6)));
 
     // achtergrond: koel blauwgrijs -> warm crème, met diepe vignet
     x.globalAlpha = 1; x.globalCompositeOperation = 'source-over';
@@ -172,11 +172,15 @@ async function renderFrames(src) {
       const kz = lerp(1.55, 1.15, ease(seg(t, 0, 0.32)));
       const ks = Math.max(W / knob.width, H / knob.height) * kz;
       x.globalAlpha = 1 - knobOut;
-      x.drawImage(knob, W / 2 - knob.width * ks / 2, H * .45 - knob.height * ks / 2, knob.width * ks, knob.height * ks);
+      x.drawImage(knob, W * .66 - knob.width * ks / 2, H * .45 - knob.height * ks / 2, knob.width * ks, knob.height * ks);
       // koele kleurzweem op de macro
       x.globalCompositeOperation = 'multiply';
       x.fillStyle = 'rgb(205,220,235)'; x.fillRect(0, 0, W, H);
       x.globalCompositeOperation = 'source-over';
+      // zachte koele waas links, zodat de kop leesbaar blijft
+      const fog = x.createLinearGradient(0, 0, W * .62, 0);
+      fog.addColorStop(0, 'rgba(226,233,239,.92)'); fog.addColorStop(.55, 'rgba(226,233,239,.55)'); fog.addColorStop(1, 'rgba(226,233,239,0)');
+      x.fillStyle = fog; x.fillRect(0, 0, W, H);
     }
     x.globalAlpha = 1;
 
