@@ -301,6 +301,7 @@ async function renderSpin(spinSrc) {
   const outDir = path.join(DIST, 'spin');
   await fs.mkdir(outDir, { recursive: true });
   const c = createCanvas(SW, SH), x = c.getContext('2d');
+  const layer = createCanvas(SW, SH), lx = layer.getContext('2d');
   const n = cuts.length, HOLD = 12, TURN = Math.floor((SPIN_FRAMES - n * HOLD) / (n - 1));
   // tijdlijn opbouwen: hold, turn, hold, turn, ...
   const timeline = [];
@@ -313,10 +314,11 @@ async function renderSpin(spinSrc) {
   const draw = (item, sx, alpha, tilt) => {
     const B = item.cut.box, ph = SH * .74, pw = B.w * ph / B.h;
     const w = pw * sx, cx = SW / 2, base = SH * .88;
-    x.globalAlpha = alpha;
-    x.drawImage(item.cut.canvas, B.x, B.y, B.w, B.h, cx - w / 2, base - ph, w, ph);
-    if (tilt > 0) { x.globalCompositeOperation = 'source-atop'; x.fillStyle = `rgba(0,0,0,${tilt})`; x.fillRect(cx - w / 2, base - ph, w, ph); x.globalCompositeOperation = 'source-over'; }
-    x.globalAlpha = 1;
+    // product op een eigen laag, zodat de schaduw tijdens het draaien alleen op het toestel valt
+    lx.clearRect(0, 0, SW, SH); lx.globalCompositeOperation = 'source-over';
+    lx.drawImage(item.cut.canvas, B.x, B.y, B.w, B.h, cx - w / 2, base - ph, w, ph);
+    if (tilt > 0) { lx.globalCompositeOperation = 'source-atop'; lx.fillStyle = `rgba(0,0,0,${tilt})`; lx.fillRect(0, 0, SW, SH); }
+    x.globalAlpha = alpha; x.drawImage(layer, 0, 0); x.globalAlpha = 1;
   };
   let bytes = 0;
   for (let f = 0; f < SPIN_FRAMES; f++) {

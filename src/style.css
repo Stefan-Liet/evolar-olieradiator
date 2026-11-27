@@ -290,4 +290,5 @@ legend em{font-style:normal;font-weight:500;color:var(--muted);margin-left:auto;
 .spin__chip.is-on{border-color:var(--orange);color:var(--ink);transform:translateY(-2px);box-shadow:0 10px 24px -14px rgba(232,135,30,.8)}
 .intro{padding:40px 0 100px}
 .intro .stats{margin-top:0}
-@media (max-width:860px){.spin{min-height:0;padding:80px 0 30px}.spin__grid{grid-template-columns:1fr;gap:20px}.spin__stage{max-height:none}}
+@media (max-width:1100px){.spin .display{font-size:clamp(2rem,4.4vw,3.4rem)}.spin__copy .intro__text{font-size:.95rem}.spin__grid{gap:28px}}
+@media (max-width:767px){.spin{min-height:0;padding:80px 0 30px}.spin__grid{grid-template-columns:1fr;gap:20px}.spin__stage{max-height:none}}
